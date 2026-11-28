@@ -86,6 +86,12 @@ notes:
 - equipment (hands armor) syncs to tracking players by itself. container slots food and selected slot dont, copied manually same process no packets
 - potion icons and exp bar still player 1 only. exp level never syncs to tracking players
 
+## v0.14.0 input during menus
+
+InputPoll dropped player 2 input for every open screen, which includes the pause menu. That contradicts the design where the game keeps running for both players while one is in a menu. narrowed the block to ChatScreen so typing in chat does not drive player 2, but pause and config screens no longer freeze its input.
+
+files: `input/InputPoll`
+
 ## v0.13.3 launch crash
 
 v0.13.2 never launched, the absSnapTo revert sits in the private tickPlayer method, not tick. retargeted there. same skip for the fake uuid.

@@ -16,6 +16,7 @@ check here which version has which fix. tick means present and confirmed, cross 
 - v0.13.0: tick, vanilla travel driver, needs retest
 - v0.13.2: tick, revert skipped so vanilla moves stick, needs retest
 - v0.13.3: tick, retargeted to tickPlayer, needs retest
+- v0.14.0: tick, input no longer blocked by menus, needs retest
 
 ## entity pushing player 2
 

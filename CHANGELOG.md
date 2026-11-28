@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.14.0
+
+player 2 no longer loses its input whenever any menu is open. the pause menu and other screens keep p2 controllable, only chat blocks it. this matches the rule that the game keeps running for both players while someone is in a menu.
+
 ## v0.13.3
 
 v0.13.2 crashed on launch, the revert call lives in tickPlayer not tick. retargeted, same skip logic.
