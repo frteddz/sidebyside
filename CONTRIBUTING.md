@@ -33,4 +33,4 @@ Commit messages use a prefix: `Feat:`, `Fix:`, `Docs:`, `Chore:`, `Refactor:`, `
 
 Say exactly what you tested. Do not claim something works without running it. Logs and screenshots are welcome, and they are how a fix gets confirmed.
 
-By opening a pull request you confirm the work is yours and that the copyright holder may use it in this project. See `LICENSE`.
+By opening a pull request you confirm the work is yours and that the copyright holder may use it in this project. See [LICENSE](https://github.com/frteddz/sidebyside/blob/main/LICENSE).
