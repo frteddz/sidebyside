@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.14.1
+
+added the mod icon. it is a real png now, the file in the project root was actually a jpeg with a png name. removed the rule that said no branding yet.
+
 ## v0.14.0
 
 player 2 no longer loses its input whenever any menu is open. the pause menu and other screens keep p2 controllable, only chat blocks it. this matches the rule that the game keeps running for both players while someone is in a menu.

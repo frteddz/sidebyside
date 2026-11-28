@@ -3,6 +3,7 @@
   "id": "sidebyside",
   "version": "${version}",
   "name": "SideBySide",
+  "icon": "icon.png",
   "description": "Local split screen for Minecraft Java.",
   "authors": [
     "frteddz"
