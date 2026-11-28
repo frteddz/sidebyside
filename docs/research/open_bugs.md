@@ -25,6 +25,16 @@ Workaround: disable Iris.
 
 Fix: move our hand hook to MixinExtras `@WrapOperation` so both mods can wrap the same call. MixinExtras is already present at runtime through Fabric Loader, but the compile dependency needs adding.
 
+## Sodium render distance conflict
+
+Status: confirmed crash on v0.13.3 with Sodium 0.8.14.
+
+Sodium's `LevelRendererMixin` rewrites `LevelRenderer.renderLevel` (`method_74752`) and removes the `Options.getEffectiveRenderDistance()` call that our `sidebyside$halfRenderDistance` redirect targets in `LevelRendererMixin`. The injection finds 0 targets and `defaultRequire: 1` crashes the game during startup.
+
+This is separate from the Iris conflict. Turning Iris off is not enough on its own. Both Iris and Sodium need to be off for this build to start.
+
+Fix: redirect a point Sodium does not rewrite, or use MixinExtras `@WrapOperation`. A quick compatibility option is `require = 0`, which lets the game boot with Sodium but skips the render distance boost inside `renderLevel`.
+
 ## Player 2 physics and movement
 
 Status: partly fixed in v0.13.3, needs retest.
