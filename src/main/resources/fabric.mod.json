@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "sidebyside",
+  "version": "${version}",
+  "name": "SideBySide",
+  "description": "Local split screen for Minecraft Java.",
+  "authors": [
+    "frteddz"
+  ],
+  "license": "All Rights Reserved",
+  "environment": "*",
+  "mixins": [
+    "sidebyside.mixins.json"
+  ],
+  "entrypoints": {
+    "main": [
+      "com.sidebyside.SideBySide"
+    ],
+    "client": [
+      "com.sidebyside.ClientSideBySide"
+    ],
+    "modmenu": [
+      "com.sidebyside.compat.ModMenuEntry"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21.11"
+  }
+}

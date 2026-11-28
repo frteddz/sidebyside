@@ -1,0 +1,54 @@
+plugins {
+    id 'fabric-loom' version '1.18.4'
+    id 'java'
+}
+
+version = project.mod_version
+group = project.mod_group
+
+tasks.named('jar') {
+    archiveFileName = "sidebyside-v${project.mod_version}+fabric-${project.minecraft_version}.jar"
+}
+
+tasks.named('remapJar') {
+    archiveFileName = "sidebyside-v${project.mod_version}+fabric-${project.minecraft_version}.jar"
+}
+
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    maven { url = 'https://api.modrinth.com/maven' }
+}
+
+loom {
+    mods {
+        "sidebyside" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    modImplementation "maven.modrinth:modmenu:17.0.0"
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+java {
+    withSourcesJar()
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+}

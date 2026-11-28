@@ -1,0 +1,6 @@
+- [Home](Home)
+- [Installation](Installation)
+- [Setup and Controls](Setup-and-Controls)
+- [Layouts](Layouts)
+- [FAQ](FAQ)
+- [Troubleshooting](Troubleshooting)

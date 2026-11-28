@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "package": "com.sidebyside.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ServerCommonMixin",
+    "ServerGamePacketListenerMixin",
+    "LivingEntityMixin"
+  ],
+  "client": [
+    "ClientPacketListenerMixin",
+    "GameRendererMixin",
+    "GuiMixin",
+    "ItemInHandInvoker",
+    "LevelRendererMixin",
+    "LivingEntityRendererMixin",
+    "MinecraftMixin",
+    "PauseScreenMixin",
+    "ScreenEffectRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
