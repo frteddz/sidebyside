@@ -15,6 +15,16 @@ Read `FIXES.md` first. It tracks which version fixed what, and a few items below
 - Game code targets 1.21 to 1.21.11. Version specific code goes behind an interface.
 - Do not copy code from other mods. Check licenses first and tell us if you want to depend on a library.
 
+## Iris hand redirect conflict
+
+Status: confirmed crash on v0.13.3 with Iris 1.10.8.
+
+`GameRendererMixin.sidebyside$splitHands` redirects the same `ItemInHandRenderer.renderHandsWithItems` call as Iris. Both use priority 1000, so Mixin keeps Iris's redirect, drops ours, and our redirect fails its injection check with `defaultRequire: 1`. The game crashes during startup before a world loads.
+
+Workaround: disable Iris.
+
+Fix: move our hand hook to MixinExtras `@WrapOperation` so both mods can wrap the same call. MixinExtras is already present at runtime through Fabric Loader, but the compile dependency needs adding.
+
 ## Player 2 physics and movement
 
 Status: partly fixed in v0.13.3, needs retest.
